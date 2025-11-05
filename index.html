@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-R-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackers Delight - Codenovate</title>
+    <!--
+      This single HTML file contains all the necessary code.
+      It uses Tailwind CSS for styling, which is loaded from a CDN.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-primary': '#007BFF', // A nice "tech" blue
+                        'brand-dark': '#1a1a2e',
+                        'brand-light': '#f4f4f5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Basic styles for page transitions */
+        .page {
+            display: none; /* Hide all pages by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block; /* Show only the active page */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Style for active nav links */
+        .nav-link.active {
+            font-weight: 700;
+            color: #007BFF;
+            border-bottom: 2px solid #007BFF;
+        }
+        .nav-link {
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-brand-light font-sans text-brand-dark antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto max-w-4xl px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-brand-primary">
+                Hackers Delight
+            </div>
+            <div class="space-x-6">
+                <!-- Navigation links that will control the page content -->
+                <a href="#home" class="nav-link text-gray-700 hover:text-brand-primary" onclick="showPage('home', this)">Home</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-brand-primary" onclick="showPage('about', this)">About Us</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto max-w-4xl p-6">
+
+        <!-- ===== HOME PAGE ===== -->
+        <section id="home" class="page active">
+            <div class="text-center bg-white p-8 rounded-lg shadow-lg">
+                <h1 class="text-4xl font-bold text-brand-dark mb-4">Welcome to Hackers Delight</h1>
+                <p class="text-xl text-gray-600 mb-8">Fuelling KMIT's Codenovate Hackathon 🚀</p>
+
+                <!-- Menu Section -->
+                <div class="max-w-2xl mx-auto text-left">
+                    <h2 class="text-3xl font-bold text-brand-primary text-center mb-6">Our Menu</h2>
+                    
+                    <!-- Savoury -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-800 border-b-2 border-brand-primary/30 pb-2 mb-4">Savoury Selections</h3>
+                        <ul class="space-y-3 list-inside">
+                            <li class="text-lg text-gray-700"><span class="font-semibold">Corn & Onion Samosa:</span> Hot, crispy, and packed with flavour.</li>
+                            <li class="text-lg text-gray-700"><span class="font-semibold">Vadapav:</span> The classic coder's fuel, served fresh.</li>
+                            <li class="text-lg text-gray-700"><span class="font-semibold">Grilled Sandwiches:</span> Perfectly toasted, with a delicious filling.</li>
+                            <li class="text-lg text-gray-700"><span class="font-semibold">Garlic Bread:</span> Toasted with garlic butter and herbs.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sweet -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 border-b-2 border-brand-primary/30 pb-2 mb-4">Sweet Offerings</h3>
+                        <ul class="space-y-3 list-inside">
+                            <li class="text-lg text-gray-700"><span class="font-semibold">Brownie with Ice Cream:</span> The ultimate morale-boosting dessert.</li>
+                            <li class="text-lg text-gray-700"><span class="font-semibold">Chocolates (Milk & Dark):</span> For that quick energy burst.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT US PAGE ===== -->
+        <section id="about" class="page">
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <h1 class="text-4xl font-bold text-brand-dark mb-6 text-center">About Us</h1>
+                <div class="space-y-4 text-lg text-gray-700 max-w-2xl mx-auto">
+                    <p>
+                        <span class="font-semibold">Hackers Delight</span> is a student-run food stall created exclusively for the <span class="font-semibold text-brand-primary">Codenovate Hackathon</span> at KMIT. We're a team of 4th-year students who are passionate about good food and understand the hustle of a 24-hour hackathon.
+                    </p>
+                    <p>
+                        This isn't our first time at the fest. We're bringing <span class="font-semibold">two years of prior experience</span> to the table, having run stalls in our 2nd and 3rd years. We learned how to manage operations to break even in our first attempt and successfully turned a profit in our second.
+                    </p>
+                    <p>
+                        Our mission is simple: to provide delicious, quick, and energizing food to keep you coding, collaborating, and competing. We know you're here to build amazing things, and we're here to fuel that creativity—one vadapav at a time!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center p-6 text-gray-500 mt-10">
+        <p>&copy; 2024 Hackers Delight</p>
+    </footer>
+
+    <script>
+        // Simple JavaScript to show/hide pages
+        function showPage(pageId, element) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show the target page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update active state for nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // Set the default page to 'home' on load
+        window.onload = () => {
+            document.getElementById('home').classList.add('active');
+            document.querySelector('a[href="#home"]').classList.add('active');
+        };
+    </script>
+
+</body>
+</html>
